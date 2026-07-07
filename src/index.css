@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --color-shell: var(--bg-default);
+  --color-lilac: #e0e7ff;
+  --color-yellow-soft: #fef3c7;
+  --color-blue-soft: #e0f2fe;
+  --color-green-soft: #dcfce7;
+  --color-pink-soft: #fce7f3;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-surface: var(--bg-surface);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+}
+
+:root {
+  --bg-default: #f8f9fa;
+  --bg-surface: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-subtle: #f3f4f6;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+}
+
+.dark {
+  --bg-default: #0f172a;
+  --bg-surface: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-subtle: #334155;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--bg-default); font-family: var(--font-sans); color: var(--text-main); transition: background-color 0.3s ease, color 0.3s ease; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+.card {
+  @apply rounded-[var(--radius-xl)] bg-surface shadow-soft transition-all duration-300 border border-border-subtle;
+}
+.card:hover {
+  @apply shadow-card border-border-subtle;
+}
+.icon-button {
+  @apply grid size-11 shrink-0 place-items-center rounded-full bg-surface text-text-muted transition-all duration-200 hover:bg-border-subtle hover:text-text-main focus:ring-2 focus:ring-primary focus:outline-none border border-border-subtle;
+}
+.badge {
+  @apply inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-medium;
+}
+.table-scroll {
+  scrollbar-width: thin;
+}
+@media (max-width: 767px) {
+  .card { border-radius: var(--radius-lg); }
+}
